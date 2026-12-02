@@ -15,7 +15,7 @@ h1{font-size:20px;margin:0}h2{font-size:14px;color:var(--mu);margin:0 0 8px;font
 label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}
 select,input{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;font:inherit;width:120px}
 select{width:auto}
-#st{margin-left:auto;font-size:12px;color:var(--mu)}
+#st{flex:1 1 100%;font-size:12px;color:var(--mu)}.lag{color:var(--wt)}
 .pos{padding:8px 0;border-bottom:1px solid var(--ln);line-height:1.7}.pos:last-of-type{border:0}.pos button{padding:1px 8px;font-size:12px;margin-left:6px}
 .card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:14px;margin-top:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -49,7 +49,8 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--mu)}
 <label>เงินทุน (บาท)<input id="cap" type="number" value="1000000"></label>
 <label>ความเสี่ยงที่รับได้<select id="prof"><option value="0.5">ต่ำ (0.5%/ไม้)</option><option value="1" selected>กลาง (1%/ไม้)</option><option value="2">สูง (2%/ไม้)</option><option value="3">แข่งเอาชนะ (3%/ไม้)</option></select></label>
 <label>วันทำการที่เหลือในการแข่ง<input id="dl" type="number" value="20"></label>
-<label>อัปเดตทุก<select id="rf"><option value="15">15 วิ</option><option value="30" selected>30 วิ</option><option value="60">1 นาที</option><option value="180">3 นาที</option></select></label>
+<label>ราคาสดตัวเด่นทุก<select id="fr"><option value="1">1 วิ</option><option value="2" selected>2 วิ</option><option value="5">5 วิ</option><option value="10">10 วิ</option></select></label>
+<label>สแกนทั้งตลาดทุก<select id="rf"><option value="60">1 นาที</option><option value="180" selected>3 นาที</option><option value="600">10 นาที</option></select></label>
 <button id="go">สแกนใหม่</button><button id="clr">ล้างสมุดสัญญาณ</button>
 <div id="st">กำลังเชื่อมต่อ…</div>
 </div>
@@ -61,13 +62,13 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--mu)}
 <label>ค่าธรรมเนียมรวมซื้อ+ขาย (%)<input id="cs" type="number" step="0.05" value="0.25"></label>
 <label>รายชื่อหุ้น (คั่นด้วย , เว้นว่าง=ชุด SET50)<input id="cu" type="text" placeholder="PTT,KBANK,DELTA" style="width:220px"></label>
 </div></details>
-<div class="warn" style="margin-top:10px"><b>วิธีคิดของโหมดนี้:</b> หุ้นต้องผ่านเกณฑ์ <b>ครบทุกข้อ</b> (เทคนิค 9 ข้อ + บริบท 6 ข้อ) จึงจะถูก <b>ปักค้างไว้</b> เป็น 🟡 เข้าเกณฑ์ และจะเป็น 🟢 ยืนยันซื้อ ก็ต่อเมื่อผ่านเกณฑ์ต่อเนื่อง 2 วันทำการ ข่าวของหุ้นโหลดครบ และกฎนี้เมื่อย้อนทดสอบทั้งตลาดแล้วยังได้เปรียบหลังหักค่าธรรมเนียม สัญญาณที่ยืนยันจะค้างอยู่จนชน Stop / ถึงเป้า 2 / ครบ 20 วัน โดยบันทึกในเบราว์เซอร์นี้ ข้อจำกัด: “ยืนยัน” ไม่ใช่การการันตี ราคา Yahoo อาจดีเลย์ ต้องเช็กราคาจริงในแอปโบรกเกอร์ก่อนซื้อ ผลย้อนทดสอบใช้ข้อมูลราว 1 ปีจึงมีจำนวนไม้น้อย และสมมติว่าขายตามราคา Stop ได้เป๊ะ คะแนนข่าวเป็นการนับคำแบบหยาบ ไม่ใช่คำแนะนำลงทุน และผมไม่ใช่ที่ปรึกษาการเงิน</div>
+<div class="warn" style="margin-top:10px"><b>วิธีคิดของโหมดนี้:</b> หุ้นต้องผ่านเกณฑ์ <b>ครบทุกข้อ</b> (เทคนิค 9 ข้อ + บริบท 6 ข้อ) จึงจะถูก <b>ปักค้างไว้</b> เป็น 🟡 เข้าเกณฑ์ และจะเป็น 🟢 ยืนยันซื้อ ก็ต่อเมื่อผ่านเกณฑ์ต่อเนื่อง 2 วันทำการ ข่าวของหุ้นโหลดครบ และกฎนี้เมื่อย้อนทดสอบทั้งตลาดแล้วยังได้เปรียบหลังหักค่าธรรมเนียม สัญญาณที่ยืนยันจะค้างอยู่จนชน Stop / ถึงเป้า 2 / ครบ 20 วัน โดยบันทึกในเบราว์เซอร์นี้ ข้อจำกัด: “ยืนยัน” ไม่ใช่การการันตี ราคาที่ดึงฟรีมักล่าช้ากว่าตลาดจริง (ดูตัวเลข “ข้อมูลล่าช้า” ด้านบน และ “ราคาสด” แค่ดึงถี่ขึ้น ไม่ได้ทำให้ข้อมูลสดกว่าต้นทาง) ต้องเช็กราคาจริงในแอปโบรกเกอร์ก่อนซื้อ ผลย้อนทดสอบใช้ข้อมูลราว 1 ปีจึงมีจำนวนไม้น้อย และสมมติว่าขายตามราคา Stop ได้เป๊ะ คะแนนข่าวเป็นการนับคำแบบหยาบ ไม่ใช่คำแนะนำลงทุน และผมไม่ใช่ที่ปรึกษาการเงิน</div>
 
 <div class="card cmd" id="cmd">กำลังโหลดข้อมูลตลาด…</div>
 <div class="card"><h2>ความน่าเชื่อถือของกฎ · ผลจำลองของสัญญาณที่ยืนยัน</h2><div class="kv" id="sys"></div></div>
 <div class="two">
  <div class="card"><h2>แรงกดดันตลาดโลกและไทย</h2><div id="mk">กำลังโหลด…</div></div>
- <div class="card"><h2>ข่าวล่าสุด (ไทย + โลก) <small id="nsum"></small></h2><div id="news">กำลังโหลด…</div></div>
+ <div class="card"><h2>ข่าวล่าสุด (CNN + ตลาดโลก + ไทย) <small id="nsum"></small> <button id="nr" style="float:right;padding:2px 8px;font-size:12px">โหลดใหม่</button></h2><div id="news">กำลังโหลด…</div></div>
 </div>
 <div class="card"><h2>หุ้นที่สแกน (คลิกเพื่อดูรายละเอียด)</h2><div class="wrap"><table><thead><tr><th>หุ้น</th><th>อุตสาหกรรม</th><th>ราคา</th><th>%วัน</th><th>สถานะ</th><th>ผ่าน</th><th>เข้า</th><th>ตัดขาดทุน</th><th>เป้า 1</th><th>เป้า 2</th><th>จำนวนหุ้น</th><th>ความเสี่ยง</th></tr></thead><tbody id="tb"></tbody></table></div></div>
 <div class="two">
@@ -85,26 +86,28 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--mu)}
 const $=id=>document.getElementById(id);
 const U={PTT:'พลังงาน',PTTEP:'พลังงาน',TOP:'พลังงาน',OR:'พลังงาน',EA:'พลังงานทดแทน',GULF:'สาธารณูปโภค',GPSC:'สาธารณูปโภค',EGCO:'สาธารณูปโภค',ADVANC:'สื่อสาร',TRUE:'สื่อสาร',INTUCH:'สื่อสาร',KBANK:'ธนาคาร',SCB:'ธนาคาร',BBL:'ธนาคาร',KTB:'ธนาคาร',TTB:'ธนาคาร',MTC:'การเงิน',SAWAD:'การเงิน',AOT:'ขนส่ง/ท่องเที่ยว',BTS:'ขนส่ง/ท่องเที่ยว',BEM:'ขนส่ง/ท่องเที่ยว',MINT:'ขนส่ง/ท่องเที่ยว',CENTEL:'ขนส่ง/ท่องเที่ยว',CPALL:'ค้าปลีก',CRC:'ค้าปลีก',HMPRO:'ค้าปลีก',CPN:'อสังหาริมทรัพย์',LH:'อสังหาริมทรัพย์',WHA:'อสังหาริมทรัพย์',AWC:'อสังหาริมทรัพย์',BDMS:'การแพทย์',BH:'การแพทย์',DELTA:'อิเล็กทรอนิกส์',KCE:'อิเล็กทรอนิกส์',HANA:'อิเล็กทรอนิกส์',SCC:'วัสดุ/ปิโตรเคมี',IVL:'วัสดุ/ปิโตรเคมี',OSP:'อาหาร/เครื่องดื่ม',CBG:'อาหาร/เครื่องดื่ม',TU:'อาหาร/เครื่องดื่ม'};
 const IDX={set:'^SET.BK',spx:'^GSPC',vix:'^VIX'};
-let D={},M={},SN={},NEWS=[],sel=null,last=0,timer=null,route=0,busy=false,R=[];
+let D={},M={},SN={},NEWS=[],sel=null,last=0,timer=null,route=0,busy=false,R=[],PS={},HL={},LV={},setOK=null,lastFast=0,scanOk='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tk=p=>p<2?.01:p<5?.02:p<10?.05:p<25?.1:p<100?.25:p<200?.5:p<400?1:2;
 const rd=p=>+(Math.round(p/tk(p))*tk(p)).toFixed(2);
 const f2=n=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}),f0=n=>Math.round(n).toLocaleString('th-TH');
-async function pool(a,n,f){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<a.length){const k=i++;try{await f(a[k])}catch(e){}}}))}
-async function tryGet(u,txt){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return txt?r.text():r.json()}
-async function yf(sym,range='1y',iv='1d'){const p=`/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${iv}`,u1='https://query1.finance.yahoo.com'+p,u2='https://query2.finance.yahoo.com'+p;
+async function pool(a,n,f,stop){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<a.length&&!(stop&&stop())){const k=i++;try{await f(a[k])}catch(e){}}}))}
+async function tryGet(u,txt,ms=7000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return txt?await r.text():await r.json()}finally{clearTimeout(t)}}
+async function yf(sym,range='1y',iv='1d',ms=6000){const p=`/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${iv}`,u1='https://query1.finance.yahoo.com'+p,u2='https://query2.finance.yahoo.com'+p;
 const routes=[u1,u2,'https://corsproxy.io/?'+encodeURIComponent(u1),'https://api.allorigins.win/raw?url='+encodeURIComponent(u1)];let err;
-for(let k=0;k<routes.length;k++){const u=routes[(route+k)%routes.length];try{const j=await tryGet(u);const r=j.chart.result[0],q=r.indicators.quote[0],b=[];
+for(let k=0;k<routes.length;k++){const u=routes[(route+k)%routes.length];try{const j=await tryGet(u,false,ms);const r=j.chart.result[0],q=r.indicators.quote[0],b=[];
 r.timestamp.forEach((t,i)=>{if(q.close[i]!=null&&q.high[i]!=null&&q.low[i]!=null&&q.open[i]!=null)b.push({t:t*1e3,o:q.open[i],h:q.high[i],l:q.low[i],c:q.close[i],v:q.volume[i]||0})});
 route=(route+k)%routes.length;return{meta:r.meta,bars:b}}catch(e){err=e}}throw err}
 const POS=/ขึ้น|บวก|พุ่ง|กำไร|ปันผล|เติบโต|ฟื้น|ซื้อ|เป้า|แรง|สูงสุด|surge|gain|rally|beat|record|rise|jump|upgrade|growth|boost|ease|cut rates/i,
 NEG=/ลง|ลบ|ร่วง|ดิ่ง|ขาดทุน|ขายสุทธิ|ความเสี่ยง|สงคราม|เงินเฟ้อ|ปรับลด|กังวล|วิกฤต|ถ่วง|fall|drop|plunge|loss|war|inflation|recession|selloff|crash|slump|fear|tariff|downgrade|sanction/i;
 const sent=t=>(POS.test(t)?1:0)-(NEG.test(t)?1:0);
-function parseXml(x){const d=new DOMParser().parseFromString(x,'text/xml');return[...d.querySelectorAll('item')].map(i=>({title:i.querySelector('title')?.textContent||'',link:i.querySelector('link')?.textContent||'',pubDate:i.querySelector('pubDate')?.textContent||''}))}
-async function rss(q,th){const [hl,gl,ce]=th?['th','TH','TH:th']:['en-US','US','US:en'];const u=`https://news.google.com/rss/search?q=${encodeURIComponent(q+' when:2d')}&hl=${hl}&gl=${gl}&ceid=${ce}`;let it;
-try{it=(await tryGet('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u))).items.map(x=>({title:x.title,link:x.link,pubDate:x.pubDate+' UTC'}))}
-catch(e){it=parseXml(await tryGet('https://corsproxy.io/?'+encodeURIComponent(u),1))}
-return it.slice(0,10).map(x=>({t:x.title.replace(/\s+-\s+[^-]+$/,''),src:(x.title.match(/-\s+([^-]+)$/)||[])[1]||'',l:x.link,d:Date.parse(x.pubDate)||0,s:sent(x.title)}))}
+const FEEDS=[['CNN','site:cnn.com (business OR markets OR stocks OR economy OR Fed OR oil) when:2d','en'],['ตลาดโลก','stock market Fed oil Asia when:2d','en'],['ไทย','หุ้นไทย SET when:2d','th']];
+const BKP='https://www.bangkokpost.com/rss/data/business.xml';
+const gn=(q,l)=>'https://news.google.com/rss/search?q='+encodeURIComponent(q)+(l==='th'?'&hl=th&gl=TH&ceid=TH:th':'&hl=en-US&gl=US&ceid=US:en');
+function fetchXml(u){const px=[x=>x,x=>'https://api.allorigins.win/raw?url='+encodeURIComponent(x),x=>'https://corsproxy.io/?'+encodeURIComponent(x),x=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(x)];
+return Promise.any(px.map(async f=>{const t=await tryGet(f(u),true,9000);if(!/<item|<entry/i.test(t))throw new Error('bad');return t}))}
+function parseFeed(t,name){const d=new DOMParser().parseFromString(t,'text/xml');return[...d.querySelectorAll('item')].map(i=>{const g=q=>{const e=i.querySelector(q);return e?e.textContent:''};const title=g('title').replace(/\s+-\s+[^-]+$/,'');return{t:title,src:g('source')||name,l:g('link'),d:Date.parse(g('pubDate'))||0,s:sent(title)}})}
+async function rss(q,th){return parseFeed(await fetchXml(gn(q,th?'th':'en')),'').slice(0,10)}
 const sma=(a,n)=>a.length<n?null:a.slice(-n).reduce((x,y)=>x+y,0)/n;
 function ema(a,n){const k=2/(n+1);let e=a[0];const o=[e];for(let i=1;i<a.length;i++){e=a[i]*k+e*(1-k);o.push(e)}return o}
 function rsi(c,n=14){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
@@ -159,7 +162,7 @@ function advice(p,v,dl){const r=R.find(x=>x.s===p.s);if(r&&r.t.last<r.t.s20&&r.t
 function evalAll(){const cap=+$('cap').value||0,rp=+$('prof').value/100,mp=+$('mp').value||3,tr=(+$('tr').value||4)/100,mx=(+$('mx').value||35)/100,dl=+$('dl').value||0,mk=mkt(),sr=M.set?ret20(M.set.bars):0,valid=!!BT&&BT.pool.n>=12&&BT.pool.avg>0;
 const a=Object.keys(D).map(s=>{const d=D[s].bars;if(d.length<70)return null;const t=tech(d),ns=(SN[s]||[]).reduce((x,y)=>x+y.s,0),mt=D[s].meta,price=mt.regularMarketPrice,chg=(price/mt.chartPreviousClose-1)*100,rs=ret20(d)-sr;
 const g=t.g.concat([['แข็งแกร่งกว่าดัชนี SET ใน 20 วัน',rs>0],['ตลาดโดยรวมเอื้อ (SET/VIX/ข่าว)',mk.ok],['ข่าวหุ้นตัวนี้ไม่ลบหนัก',ns>-2],['วันนี้ไม่ร่วงแรง (เกิน -2%)',chg>-2],['เหลือเวลาแข่งพอ (≥6 วันทำการ)',dl>=6],['กฎนี้ย้อนหลังได้เปรียบทั้งตลาด (หลังหักค่าธรรมเนียม)',valid]]),np=g.filter(x=>x[1]).length,pass=np===g.length;
-const conf=pass&&tech(d.slice(0,-1)).tpass&&SN[s]!==undefined,miss=g.filter(x=>!x[1]).map(x=>x[0]),st=conf?'conf':pass?'pass':(miss.length<=2&&g[0][1]?'near':'no');
+if(pass){if(!PS[s])PS[s]=Date.now()}else delete PS[s];const hold=mopen()?6e4:0,conf=pass&&Date.now()-PS[s]>=hold&&tech(d.slice(0,-1)).tpass&&SN[s]!==undefined,miss=g.filter(x=>!x[1]).map(x=>x[0]),st=conf?'conf':pass?'pass':(miss.length<=2&&g[0][1]?'near':'no');
 return{s,sec:U[s]||'อื่น ๆ',t,g,np,st,miss,price,chg,rs,ent:t.entry,stop:t.stop,t1:t.t1,t2:t.t2,risk:t.risk,sc:t.sc+rs*8}}).filter(Boolean);
 const ord={conf:0,pass:1,near:2,no:3};a.sort((x,y)=>ord[x.st]-ord[y.st]||y.sc-x.sc);
 a.forEach(r=>{let p=B.open.find(x=>x.s===r.s);const recent=B.hist.some(h=>h.s===r.s&&Date.now()-h.at<4*864e5);
@@ -190,7 +193,7 @@ $('tb').innerHTML=R.map(r=>{const p=B.open.find(x=>x.s===r.s&&x.conf),b=lb[r.st]
 $('hist').innerHTML=B.hist.length?'<table><thead><tr><th>หุ้น</th><th>เข้า</th><th>ออก</th><th>หุ้น</th><th>ผล (R)</th><th>%</th><th>บาท</th><th>วัน</th><th>เหตุผล</th></tr></thead><tbody>'+B.hist.map(x=>`<tr><td>${x.s}</td><td>${f2(x.entry)}</td><td>${f2(x.exit)}</td><td>${f0(x.sh)}</td><td class="${x.R>=0?'up':'dn'}">${x.R.toFixed(2)}</td><td>${x.pct.toFixed(2)}</td><td class="${x.baht>=0?'up':'dn'}">${f0(x.baht)}</td><td>${x.days}</td><td>${esc(x.reason)}</td></tr>`).join('')+'</tbody></table>':'<small>ยังไม่มี</small>';
 detail()}
 function detail(){const r=R.find(x=>x.s===sel);if(!r)return;const p=B.open.find(x=>x.s===r.s&&x.conf),q=p||r,pe=p?p.entry:r.ent;$('dt').textContent=r.s+' · '+r.sec+' · ราคา '+f2(r.price);
-$('plan').innerHTML=[['จุดเข้า',f2(pe)],['ตัดขาดทุน (Stop)',f2(q.stop)],['เป้า 1 (1.5R) ขายครึ่ง',f2(q.t1)],['เป้า 2 (3R)',f2(q.t2)],['แนวรับ / แนวต้าน',f2(r.t.lv.sup)+' / '+(r.t.lv.res===null?'ไม่มี (ทะลุแนวต้านเดิม)':f2(r.t.lv.res))],['ความผันผวน ATR',r.t.ap.toFixed(1)+'%'],['จำนวนหุ้น (ล็อต 100)',p?f0(p.sh):'– (ยังไม่ยืนยัน)'],['เสี่ยงสูงสุดของไม้นี้',p?f0(p.sh*p.risk)+' บาท':'–']].map(x=>`<span>${x[0]}</span><span>${x[1]}</span>`).join('');
+$('plan').innerHTML=[['จุดเข้า',f2(pe)],['ตัดขาดทุน (Stop)',f2(q.stop)],['เป้า 1 (1.5R) ขายครึ่ง',f2(q.t1)],['เป้า 2 (3R)',f2(q.t2)],['แนวรับ / แนวต้าน',f2(r.t.lv.sup)+' / '+(r.t.lv.res===null?'ไม่มี (ทะลุแนวต้านเดิม)':f2(r.t.lv.res))],['ความผันผวน ATR',r.t.ap.toFixed(1)+'%'],['จำนวนหุ้น (ล็อต 100)',p?f0(p.sh):'– (ยังไม่ยืนยัน)'],['เสี่ยงสูงสุดของไม้นี้',p?f0(p.sh*p.risk)+' บาท':'–']].concat(HL[r.s]?[['P/E · P/BV · ปันผล (จาก SET)',hlTxt(HL[r.s])]]:[]).map(x=>`<span>${x[0]}</span><span>${x[1]}</span>`).join('');
 r.ent=pe;r.stop=q.stop;r.t1=q.t1;
 $('gates').innerHTML=r.g.map(x=>`<li class="${x[1]?'up':'dn'}">${x[1]?'✓':'✗'} ${esc(x[0])}</li>`).join('');
 $('why').innerHTML=r.t.why.map(x=>`<li class="${col(x[0])}">${esc(x[1])}</li>`).join('');
@@ -202,26 +205,50 @@ const ln=(p,c,t)=>{g.strokeStyle=g.fillStyle=c;g.setLineDash([5,4]);g.beginPath(
 w.forEach((x,i)=>{const cx=i*cw+cw/2,u=x.c>=x.o;g.strokeStyle=g.fillStyle=u?'#2ee59d':'#ff5c5c';g.beginPath();g.moveTo(cx,Y(x.h));g.lineTo(cx,Y(x.l));g.stroke();g.fillRect(cx-cw*.34,Math.min(Y(x.o),Y(x.c)),cw*.68,Math.max(1,Math.abs(Y(x.o)-Y(x.c))))});
 const cl=d.map(x=>x.c);g.strokeStyle='#8fb8e0';g.beginPath();let st=0;w.forEach((x,i)=>{const k=d.length-w.length+i;if(k<19)return;const v=cl.slice(k-19,k+1).reduce((a,b)=>a+b,0)/20;st++?g.lineTo(i*cw+cw/2,Y(v)):g.moveTo(i*cw+cw/2,Y(v))});g.stroke();
 if(r.t.lv.res!==null)ln(r.t.lv.res,'#8196aa','ต้าน');ln(r.t.lv.sup,'#8196aa','รับ');ln(r.ent,'#e8b84a','เข้า');ln(r.stop,'#ff5c5c','ตัดขาดทุน');ln(r.t1,'#2ee59d','เป้า1')}
-async function loadNews(){try{const[a,b]=await Promise.all([rss('หุ้นไทย SET ตลาดหุ้น',true),rss('stock market Fed oil Asia',false)]);NEWS=a.concat(b).filter(x=>Date.now()-x.d<1728e5).sort((x,y)=>y.d-x.d);
-$('news').innerHTML='<ul>'+NEWS.slice(0,10).map(n=>`<li class="${col(n.s>0?'+':n.s<0?'-':'')}"><a href="${esc(n.l)}" target="_blank" rel="noopener">${esc(n.t)}</a> <small>${esc(n.src)}</small></li>`).join('')+'</ul>';$('nsum').textContent='(บวก '+NEWS.filter(n=>n.s>0).length+' · ลบ '+NEWS.filter(n=>n.s<0).length+')'}catch(e){$('news').innerHTML='<small>โหลดข่าวไม่สำเร็จ (อาจถูกบล็อก/เกินโควตา) ลองสแกนใหม่</small>'}}
-async function snews(s){if(SN[s]&&Date.now()-(SN[s].at||0)<3e5)return;try{const it=(await rss(s+' หุ้น',true)).filter(x=>Date.now()-x.d<1728e5);it.at=Date.now();SN[s]=it;render()}catch(e){}}
-async function scan(){if(busy)return;busy=true;$('st').textContent='กำลังสแกน…';const cu=$('cu').value.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean),syms=cu.length?cu:Object.keys(U);let ok=0;
-await pool(Object.values(IDX).map((v,i)=>[Object.keys(IDX)[i],v]),3,async([k,v])=>{M[k]=await yf(v)});
-await pool(syms,6,async s=>{D[s]=await yf(s+'.BK');ok++});
+const ago=d=>{const m=Math.max(0,Math.round((Date.now()-d)/6e4));return m<60?m+' นาทีก่อน':Math.round(m/60)+' ชม.ก่อน'};
+function paintNews(ok,n){if(!NEWS.length){$('news').innerHTML=`<small>โหลดข่าวไม่สำเร็จ (${ok}/${n} แหล่ง) พร็อกซีฟรีอาจถูกบล็อกหรือเกินโควตา กด “โหลดใหม่” หรือเปิดจากเว็บที่โฮสต์เอง</small>`;$('nsum').textContent='';return}
+$('news').innerHTML='<ul>'+NEWS.slice(0,14).map(n=>`<li class="${col(n.s>0?'+':n.s<0?'-':'')}"><a href="${esc(n.l)}" target="_blank" rel="noopener">${esc(n.t)}</a> <small>${esc(n.f)} · ${esc(n.src&&n.src!==n.f?n.src+' · ':'')}${ago(n.d)}</small></li>`).join('')+'</ul>';
+$('nsum').textContent='(บวก '+NEWS.filter(n=>n.s>0).length+' · ลบ '+NEWS.filter(n=>n.s<0).length+' · '+ok+'/'+n+' แหล่ง)'}
+async function loadNews(){const jobs=FEEDS.map(([n,q,l])=>fetchXml(gn(q,l)).then(t=>parseFeed(t,n))).concat([fetchXml(BKP).then(t=>parseFeed(t,'Bangkok Post'))]);const names=FEEDS.map(f=>f[0]).concat(['Bangkok Post']);
+const rs=await Promise.allSettled(jobs);let all=[],ok=0;rs.forEach((r,i)=>{if(r.status==='fulfilled'){ok++;all=all.concat(r.value.slice(0,12).map(x=>({...x,f:names[i]})))}});
+const seen=new Set();NEWS=all.filter(x=>{if(!x.d||Date.now()-x.d>1728e5||seen.has(x.t))return false;seen.add(x.t);return true}).sort((a,b)=>b.d-a.d);paintNews(ok,jobs.length);paintMk();if(R.length)render()}
+function paintMk(){const m=mkt();$('mk').innerHTML='<ul>'+m.lines.map(l=>`<li class="${col(l[0])}">${esc(l[1])}</li>`).join('')+'</ul>'}
+async function loadMarket(){await pool(Object.entries(IDX),3,async([k,v])=>{M[k]=await yf(v,'1y','1d',6000);paintMk()});if(!M.set&&!M.spx&&!M.vix)$('mk').innerHTML='<small>โหลดดัชนีไม่ได้ (Yahoo/พร็อกซีถูกบล็อก) ลองสแกนใหม่หรือเปิดจากเว็บที่โฮสต์เอง</small>'}
+async function snews(s){if(SN[s]&&Date.now()-(SN[s].at||0)<3e5)return;try{const it=(await rss(s+' หุ้น when:2d',true)).filter(x=>Date.now()-x.d<1728e5);it.at=Date.now();SN[s]=it;render()}catch(e){}}
+const SETB='https://www.set.or.th/api/set/stock/';
+const setGet=p=>tryGet(SETB+p,false,5000);
+function findNum(o,re){if(o&&typeof o==='object'){for(const k in o){if(re.test(k)&&typeof o[k]==='number')return o[k];const v=findNum(o[k],re);if(v!=null)return v}}return null}
+async function setProbe(){try{const j=await setGet('PTT/highlight-data');setOK=!!j}catch(e){setOK=false}tick()}
+async function setLive(s){const j=await setGet(s+'/chart-quotation?period=1D&accumulated=false'),q=(j.quotations||[]).filter(x=>(x.price!=null)||(x.close!=null)),l=q[q.length-1];if(!l)throw new Error('empty');return{p:+(l.price!=null?l.price:l.close),t:Date.parse(l.localDatetime)||Date.now(),src:'SET'}}
+async function loadHL(s){if(!setOK||(HL[s]&&Date.now()-HL[s].at<6e5))return;try{const j=await setGet(s+'/highlight-data');HL[s]={at:Date.now(),pe:findNum(j,/^pe/i),pbv:findNum(j,/pbv|^pbv|p\/?bv/i),dy:findNum(j,/yield/i)};if(R.length)render()}catch(e){}}
+const hlTxt=h=>[h.pe!=null?h.pe.toFixed(1):'–',h.pbv!=null?h.pbv.toFixed(2):'–',h.dy!=null?h.dy.toFixed(2)+'%':'–'].join(' · ');
+const dayKey=t=>new Date(t+7*36e5).toISOString().slice(0,10);
+function applyLive(s,price,tms,src){const m=D[s];if(!m||!(price>0))return;m.meta.regularMarketPrice=price;const b=m.bars[m.bars.length-1];if(b&&tms&&dayKey(tms)===dayKey(b.t)){b.c=price;b.h=Math.max(b.h,price);b.l=Math.min(b.l,price)}LV[s]={p:price,t:tms,src,at:Date.now()}}
+function focus(){return[...new Set([sel].concat(B.open.map(p=>p.s),R.filter(r=>r.st!=='no').slice(0,5).map(r=>r.s)))].filter(s=>s&&D[s]).slice(0,8)}
+let fb=false,fdelay=0;
+async function fast(){if(fb||!mopen())return;fb=true;try{const fs=focus();let bad=0;await pool(fs,4,async s=>{try{let r=null;if(setOK){try{r=await setLive(s)}catch(e){r=null}}if(!r){const y=await yf(s+'.BK','1d','1m',5000);r={p:y.meta.regularMarketPrice,t:(y.meta.regularMarketTime||0)*1e3,src:'Yahoo'}}applyLive(s,r.p,r.t,r.src)}catch(e){bad++}});
+fdelay=fs.length&&bad===fs.length?Math.min(15e3,(fdelay||1e3)*2):0;lastFast=Date.now();if(R.length)render()}finally{fb=false}}
+function loopFast(){fast().finally(()=>setTimeout(loopFast,Math.max(500,(+$('fr').value||2)*1e3)+fdelay))}
+async function scan(){if(busy)return;busy=true;const cu=$('cu').value.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean),syms=cu.length?cu:Object.keys(U);let ok=0,bad=0;scanOk='…';
+await pool(syms,6,async s=>{try{D[s]=await yf(s+'.BK');ok++;bad=0;if(ok%6===0)render()}catch(e){bad++;throw e}},()=>ok===0&&bad>=8);
 const ks=Object.keys(D),key=ks.length+'|'+(ks.length?D[ks[0]].bars[D[ks[0]].bars.length-1].t:0);
 if(ks.length&&(!BT||BT.key!==key)){$('st').textContent='กำลังย้อนทดสอบกฎ…';await new Promise(r=>setTimeout(r,30));try{runBT()}catch(e){}}
-await loadNews();render();const top=R.filter(r=>r.st!=='no').slice(0,6).map(r=>r.s).concat(B.open.map(p=>p.s));if(sel)top.push(sel);await pool([...new Set(top)],2,snews);
-last=Date.now();busy=false;$('st').dataset.ok=ok+'/'+syms.length;tick();clearTimeout(timer);timer=setTimeout(scan,(+$('rf').value)*1e3)}
-function tick(){const s=$('st');if(!last)return;s.textContent='อัปเดต '+Math.round((Date.now()-last)/1e3)+' วิก่อน · ได้ข้อมูล '+(s.dataset.ok||'-')+(+(s.dataset.ok||'0').split('/')[0]===0?' · เชื่อมต่อแหล่งข้อมูลไม่ได้ ลองเปิดจากเว็บที่โฮสต์ หรือเช็กอินเทอร์เน็ต':'')}
+render();const top=R.filter(r=>r.st!=='no').slice(0,6).map(r=>r.s).concat(B.open.map(p=>p.s));if(sel)top.push(sel);const u=[...new Set(top)];await pool(u,2,snews);await pool(u,2,loadHL);
+last=Date.now();busy=false;scanOk=ok+'/'+syms.length;tick();clearTimeout(timer);timer=setTimeout(scan,(+$('rf').value||180)*1e3)}
+function tick(){const s=$('st');const a=last?Math.round((Date.now()-last)/1e3)+' วิก่อน':'กำลังสแกน…',f=lastFast?Math.round((Date.now()-lastFast)/1e3)+' วิก่อน':(mopen()?'รอรอบแรก':'ตลาดปิด หยุดดึงถี่'),v=LV[sel],lag=v&&v.t&&mopen()?Math.round((Date.now()-v.t)/6e4):null;
+const so=setOK===true?'เชื่อมต่อได้ (ใช้ราคา SET)':setOK===false?'เชื่อมไม่ได้ (ใช้ Yahoo แทน)':'กำลังตรวจ';
+s.innerHTML=`สแกนตลาด ${a} (${scanOk||'-'}) · ราคาสดตัวเด่น ${f}${v?' ['+v.src+']':''}${lag!==null?` · <span class="${lag>=3?'lag':''}">ข้อมูลล่าช้ากว่าตลาดจริง ~${lag} นาที</span>`:''} · SET เว็บ: ${so}`+(/^0\//.test(scanOk)?' · <span class="dn">ดึงหุ้นไม่ได้เลย ตรวจอินเทอร์เน็ตหรือเปิดจากเว็บที่โฮสต์เอง</span>':'')}
 setInterval(tick,1e3);
-const SAVE=['cap','prof','dl','mp','tr','mx','cs','cu'];SAVE.forEach(i=>{const v=LS.g('set_'+i,null);if(v!==null)$(i).value=v;$(i).addEventListener('input',()=>{LS.s('set_'+i,$(i).value);if(R.length)render()});$(i).addEventListener('change',()=>LS.s('set_'+i,$(i).value))});
-$('tb').addEventListener('click',e=>{const t=e.target.closest('tr');if(t){sel=t.dataset.s;render();snews(sel)}});
+const SAVE=['cap','prof','dl','mp','tr','mx','cs','cu','fr','rf'];SAVE.forEach(i=>{const v=LS.g('set_'+i,null);if(v!==null)$(i).value=v;$(i).addEventListener('input',()=>{LS.s('set_'+i,$(i).value);if(R.length)render()});$(i).addEventListener('change',()=>LS.s('set_'+i,$(i).value))});
+$('tb').addEventListener('click',e=>{const t=e.target.closest('tr');if(t){sel=t.dataset.s;render();snews(sel);loadHL(sel)}});
 $('cmd').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(b){B.open=B.open.filter(p=>p.s!==b.dataset.x);saveB();render()}});
-$('go').onclick=()=>{D={};BT=null;scan()};
+$('go').onclick=()=>{D={};BT=null;setOK=null;setProbe();loadMarket();loadNews();scan()};
+$('nr').onclick=()=>{$('news').textContent='กำลังโหลด…';loadNews()};
 $('clr').onclick=()=>{if(confirm('ล้างสัญญาณที่ปักไว้และประวัติทั้งหมด?')){B={open:[],hist:[]};saveB();render()}};
-$('rf').onchange=()=>{clearTimeout(timer);timer=setTimeout(scan,(+$('rf').value)*1e3)};
+$('rf').onchange=()=>{clearTimeout(timer);timer=setTimeout(scan,(+$('rf').value||180)*1e3)};
 addEventListener('resize',()=>R.length&&detail());
-scan();
+setProbe();loadMarket();loadNews();scan();loopFast();
+setInterval(loadMarket,6e4);setInterval(loadNews,6e4);
 </script>
 </body>
 </html>
